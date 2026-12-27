@@ -58,10 +58,10 @@ class DemoBaselineClassifier:
         # Separate thresholds leave a relaxed, half-flexed finger neither straight nor curled.
         ext = np.array([_sigmoid((0.7 - a) * 6) for a in total])
         curl = np.array([_sigmoid((a - 1.9) * 5) for a in total])
-        thumb_ext = _sigmoid((0.6 - angles[0, 1:].sum()) * 6)
+        thumb_ext = _sigmoid((0.75 - angles[0, 1:].sum()) * 10)
         thumb = pts[4] - pts[2]
         thumb_elev = np.degrees(np.arcsin(np.clip(-thumb[1] / (np.linalg.norm(thumb) + 1e-9), -1, 1)))
-        pinch = _sigmoid((0.35 - np.linalg.norm(pts[4] - pts[8])) * 20)
+        pinch = _sigmoid((0.65 - np.linalg.norm(pts[4] - pts[8])) * 15)
         forward = pts[9] / (np.linalg.norm(pts[9]) + 1e-9)
         elevation = np.degrees(np.arcsin(np.clip(-forward[1], -1, 1)))
         up, down = _sigmoid((elevation - 35) / 5), _sigmoid((-elevation - 35) / 5)
@@ -72,7 +72,7 @@ class DemoBaselineClassifier:
         opened = float(np.prod(ext)) ** 0.5 * (1 - pinch)
         pointing = ext[0] * float(np.prod(curl[1:])) ** 0.5
         two = float(np.prod(ext[:2]) * np.prod(curl[2:])) ** 0.5
-        pinched = pinch * (1 - float(np.prod(curl[1:])) ** 0.5)
+        pinched = pinch * (1 - ext[0]) * (1 - float(np.prod(curl[1:])) ** 0.5)   # index must be bent
         other = max(fist, thumbs, opened, pointing, two, pinched)
         return {
             "fist": fist,
