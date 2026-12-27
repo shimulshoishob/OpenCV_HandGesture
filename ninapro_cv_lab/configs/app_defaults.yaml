@@ -1,0 +1,26 @@
+# Default settings. The Settings tab writes overrides to ../user_settings.yaml.
+profile: quick
+model: demo          # "demo" = built-in geometric baseline; otherwise a folder name in models_store/
+provider: auto       # auto | CoreMLExecutionProvider | CUDAExecutionProvider | DmlExecutionProvider | CPUExecutionProvider
+server_port: 8443
+server_https: true
+vision:
+  num_hands: 1
+  detection_confidence: 0.5
+  presence_confidence: 0.5
+  tracking_confidence: 0.5
+  input_width: 640
+  input_height: 480
+smoothing:
+  enabled: true
+  method: ema        # ema | majority | hysteresis
+  ema_alpha: 0.55
+  window: 5
+  hold_frames: 3
+  confidence_threshold: 0.55
+stream_presets:
+  - {name: "IP Webcam (Wi-Fi)", url: "http://192.168.1.50:8080/video"}
+  - {name: "IP Webcam over USB (adb forward)", url: "http://127.0.0.1:8080/video"}
+  - {name: "DroidCam Wi-Fi", url: "http://192.168.1.50:4747/video"}
+  - {name: "Larix / RTSP", url: "rtsp://192.168.1.50:8554/live"}
+  - {name: "HLS", url: "http://192.168.1.50:8080/live/stream.m3u8"}

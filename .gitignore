@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.certs/
+sessions/
+models_store/
+exports/
+user_settings.yaml
+user_profiles.yaml
+*.task
+.DS_Store

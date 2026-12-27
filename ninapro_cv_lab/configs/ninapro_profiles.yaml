@@ -1,0 +1,91 @@
+# Ninapro gesture catalog and editable profiles.
+# Catalog order inside each exercise is the Ninapro movement number (1-based).
+catalog:
+  A:
+    - [index_flexion, "Index flexion"]
+    - [index_extension, "Index extension"]
+    - [middle_flexion, "Middle flexion"]
+    - [middle_extension, "Middle extension"]
+    - [ring_flexion, "Ring flexion"]
+    - [ring_extension, "Ring extension"]
+    - [little_flexion, "Little flexion"]
+    - [little_extension, "Little extension"]
+    - [thumb_adduction, "Thumb adduction"]
+    - [thumb_abduction, "Thumb abduction"]
+    - [thumb_flexion, "Thumb flexion"]
+    - [thumb_extension, "Thumb extension"]
+  B:
+    - [thumb_up, "Thumb up"]
+    - [index_middle_extended, "Index + middle extended"]
+    - [ring_little_flexed, "Ring + little flexed"]
+    - [thumb_opposing_little, "Thumb to little-finger base"]
+    - [open_hand, "Open hand"]
+    - [fist, "Fist"]
+    - [pointing_index, "Pointing index"]
+    - [fingers_adducted, "Extended fingers adducted"]
+    - [supination_middle, "Supination (middle axis)"]
+    - [pronation_middle, "Pronation (middle axis)"]
+    - [supination_little, "Supination (little axis)"]
+    - [pronation_little, "Pronation (little axis)"]
+    - [wrist_flexion, "Wrist down (flexion)"]
+    - [wrist_extension, "Wrist up (extension)"]
+    - [radial_deviation, "Radial deviation"]
+    - [ulnar_deviation, "Ulnar deviation"]
+    - [wrist_extension_fist, "Wrist extension, closed hand"]
+  C:
+    - [large_diameter, "Large diameter grasp"]
+    - [small_diameter, "Small diameter power grip"]
+    - [fixed_hook, "Fixed hook grasp"]
+    - [index_extension_grasp, "Index extension grasp"]
+    - [medium_wrap, "Medium wrap"]
+    - [ring_grasp, "Ring grasp"]
+    - [prismatic_four, "Prismatic four-finger grasp"]
+    - [stick_grasp, "Stick grasp"]
+    - [writing_tripod, "Writing tripod grasp"]
+    - [power_sphere, "Power sphere grasp"]
+    - [three_finger_sphere, "Three-finger sphere grasp"]
+    - [precision_sphere, "Precision sphere grasp"]
+    - [tripod, "Tripod grasp"]
+    - [prismatic_pinch, "Prismatic pinch grasp"]
+    - [tip_pinch, "Tip pinch"]
+    - [quadpod, "Quadpod grasp"]
+    - [lateral_grasp, "Lateral grasp"]
+    - [parallel_extension, "Parallel extension grasp"]
+    - [extension_type, "Extension type grasp"]
+    - [power_disk, "Power disk grasp"]
+    - [open_bottle, "Open a bottle (tripod)"]
+    - [turn_screw, "Turn a screw"]
+    - [cut, "Cut (index extension)"]
+
+# Label offset per exercise: ninapro_id = offset + movement number.
+# DB2/DB3/DB7 contain no Exercise A, so A-based profiles use DB1 numbering.
+numbering:
+  db1: {A: 0, B: 12, C: 29}
+  db2: {B: 0, C: 17}
+
+profiles:
+  quick:
+    title: "Quick (6 classes)"
+    description: "Rest, wrist up/down, fist, open hand, pinch"
+    numbering: db2
+    gestures: [wrist_flexion, wrist_extension, open_hand, fist, tip_pinch]
+  exercise_a:
+    title: "Exercise A - fingers (DB1)"
+    numbering: db1
+    exercises: [A]
+  exercise_b:
+    title: "Exercise B - hand & wrist (DB2/3/7)"
+    numbering: db2
+    exercises: [B]
+  exercise_c:
+    title: "Exercise C - grasps (DB2/3/7)"
+    numbering: db2
+    exercises: [C]
+  db2_bc:
+    title: "DB2 / DB3 / DB7 - B + C (40 + rest)"
+    numbering: db2
+    exercises: [B, C]
+  db1_abc:
+    title: "Full A + B + C (52 + rest, DB1)"
+    numbering: db1
+    exercises: [A, B, C]
